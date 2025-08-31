@@ -1,0 +1,43 @@
+version: 2
+
+sources:
+  - name: raw
+    database: CALLCENTER
+    schema: RAW
+    tables:
+      - name: customers
+      - name: reps
+      - name: products
+      - name: calls
+      - name: orders
+      - name: call_events
+
+models:
+  - name: stg_customers
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+
+  - name: stg_reps
+    columns:
+      - name: rep_id
+        tests: [unique, not_null]
+
+  - name: stg_products
+    columns:
+      - name: product_id
+        tests: [unique, not_null]
+
+  - name: stg_calls
+    columns:
+      - name: call_id
+        tests: [unique, not_null]
+      - name: disposition_code
+        tests:
+          - accepted_values:
+              values: ['CONNECTED_SOLD','CONNECTED_NOT_INTERESTED','CONNECTED_CALLBACK','CONNECTED_DROPPED','BUSY','NO_ANSWER','INVALID_NUMBER','DO_NOT_DISTURB']
+
+  - name: stg_orders
+    columns:
+      - name: order_id
+        tests: [unique, not_null]

@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: prod_daily_metrics
+    columns:
+      - name: product_id
+        tests: [not_null]
+      - name: metric_date
+        tests: [not_null]
+      - name: conversion_rate
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: "conversion_rate >= 0 and conversion_rate <= 1"
+
+  - name: cat_daily_metrics
+    columns:
+      - name: category
+        tests: [not_null]
+      - name: metric_date
+        tests: [not_null]
+
+  - name: prod_call_funnel
+    columns:
+      - name: product_id
+        tests: [not_null]
+      - name: disposition_code
+        tests:
+          - accepted_values:
+              values: ['CONNECTED_SOLD','CONNECTED_NOT_INTERESTED','CONNECTED_CALLBACK','CONNECTED_DROPPED','BUSY','NO_ANSWER','INVALID_NUMBER','DO_NOT_DISTURB']
+
+  - name: prod_rep_matrix
+    columns:
+      - name: rep_id
+        tests: [not_null]
+      - name: product_id
+        tests: [not_null]
