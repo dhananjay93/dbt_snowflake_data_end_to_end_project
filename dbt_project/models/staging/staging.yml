@@ -4,13 +4,30 @@ sources:
   - name: raw
     database: CALLCENTER
     schema: RAW
+
+    # Default (can be overridden per-table)
+    freshness:
+      warn_after: {count: 2, period: day}     # warn if >2 days late
+      error_after: {count: 3, period: day}    # fail if >3 days late
+
     tables:
       - name: customers
+        loaded_at_field: created_at           # optional freshness for new customers
+
       - name: reps
+        # no freshness: slow-changing master without an ingestion timestamp
+
       - name: products
+        # no freshness: pricing/master data; add if you track an ingest timestamp
+
       - name: calls
+        loaded_at_field: called_at            # primary activity stream
+
       - name: orders
+        loaded_at_field: ordered_at           # order stream
+
       - name: call_events
+        loaded_at_field: event_at             # fine-grained event stream
 
 models:
   - name: stg_customers
